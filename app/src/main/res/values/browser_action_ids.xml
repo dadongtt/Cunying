@@ -1,0 +1,13 @@
+<resources>
+    <item name="about" type="id" />
+    <item name="adblock_settings" type="id" />
+    <item name="bookmark" type="id" />
+    <item name="copy_url" type="id" />
+    <item name="desktop_mode" type="id" />
+    <item name="detection_logs" type="id" />
+    <item name="help" type="id" />
+    <item name="history_screen_menu_item" type="id" />
+    <item name="proxies" type="id" />
+    <item name="share_link" type="id" />
+    <item name="site_adblock_pause" type="id" />
+</resources>

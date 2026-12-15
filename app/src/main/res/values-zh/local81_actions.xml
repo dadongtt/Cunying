@@ -1,0 +1,28 @@
+<resources>
+    <string name="automatic_direct_compatibility">自动直连兼容</string>
+    <string name="automatic_direct_compatibility_help">自动直连兼容说明</string>
+    <string name="automatic_direct_compatibility_explanation">默认开启。仅在 HTTPS 网页连接反复被重置、普通重试仍失败时，检查网站是否支持 HTTP/3，成功后自动重新加载。正常打开的网页不会额外检查。\n\n每次检查最多 2 秒，同一网站 5 分钟内不反复检查。使用应用代理、系统代理或 VPN 时，不额外执行直连兼容。仍然正常验证证书，不能保证所有网站和网络都能直连。\n\n关闭后，不再启动新的兼容检查或因此自动重新加载；正在进行的检查也不会在关闭后触发兼容重载。原有的普通连接重试仍保留。\n\n此开关不强制禁用 WebView 原有的 HTTP/3 能力。已有连接、浏览器已经记住的连接方式仍可能沿用，关闭不会清除 Cookie、网页数据或断开当前连接。</string>
+    <string name="bookmark_edit">编辑书签</string>
+    <string name="bookmark_name">名称</string>
+    <string name="bookmark_address">网址</string>
+    <string name="bookmark_invalid_address">请输入有效的 HTTP 或 HTTPS 网址</string>
+    <string name="bookmark_duplicate_address">此网址已经在收藏中</string>
+    <string name="bookmark_change_failed">书签已变化或保存失败，请重新打开后再试</string>
+    <string name="bookmark_delete_confirm">删除收藏“%1$s”？</string>
+    <string name="bookmark_saved">已收藏网址</string>
+    <string name="bookmark_save_failed">收藏失败，请重试</string>
+    <string name="confirm_browser_exit">退出前确认</string>
+    <string name="download_manager_tab">下载</string>
+    <string name="download_manager_title">下载管理</string>
+    <string name="download_manager_settings">下载设置</string>
+    <string name="download_manager_empty">没有符合此分类的下载</string>
+    <string name="exit_browser">退出浏览器</string>
+    <string name="exit_browser_message">是否退出浏览器？已加入的下载任务会继续在后台运行。</string>
+    <string name="exit_browser_confirm">退出</string>
+    <string name="player_mute">静音</string>
+    <string name="player_unmute">取消静音</string>
+    <string name="player_rotate_screen">切换横竖屏</string>
+    <string name="pull_refresh_continue">继续下拉刷新</string>
+    <string name="pull_refresh_release">松开刷新</string>
+    <string name="pull_refresh_loading">正在刷新</string>
+</resources>

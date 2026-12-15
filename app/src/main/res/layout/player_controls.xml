@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- Direct children keep Media3's progress and scrubbing bindings intact. -->
+    <androidx.media3.ui.DefaultTimeBar android:id="@id/exo_progress"
+        android:layout_width="match_parent" android:layout_height="28dp"
+        android:layout_gravity="bottom" android:layout_marginBottom="48dp"
+        android:layout_marginHorizontal="60dp" app:played_color="@android:color/white"
+        app:touch_target_height="28dp" app:unplayed_color="#85000000"
+        app:scrubber_color="@android:color/white" />
+    <TextView android:id="@id/exo_position"
+        android:layout_width="60dp" android:layout_height="28dp"
+        android:layout_gravity="bottom|left" android:layout_marginBottom="48dp"
+        android:gravity="center" android:singleLine="true" android:fontFamily="monospace"
+        android:textColor="@android:color/white" android:textSize="12sp"
+        android:shadowColor="#DD000000" android:shadowDy="1" android:shadowRadius="2"
+        android:includeFontPadding="false" />
+    <TextView android:id="@id/exo_duration"
+        android:layout_width="60dp" android:layout_height="28dp"
+        android:layout_gravity="bottom|right" android:layout_marginBottom="48dp"
+        android:gravity="center" android:singleLine="true" android:fontFamily="monospace"
+        android:textColor="@android:color/white" android:textSize="12sp"
+        android:shadowColor="#DD000000" android:shadowDy="1" android:shadowRadius="2"
+        android:includeFontPadding="false" />
+    <LinearLayout android:id="@+id/player_bottom_row"
+        android:layout_width="match_parent" android:layout_height="48dp"
+        android:layout_gravity="bottom" android:layoutDirection="ltr"
+        android:orientation="horizontal">
+        <ImageButton android:id="@+id/player_mute"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/player_volume_on" android:contentDescription="@string/player_mute"
+            android:padding="12dp" android:scaleType="centerInside" />
+        <ImageButton android:id="@id/exo_settings" style="@style/ExoStyledControls.Button.Bottom.Settings"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:padding="12dp" android:scaleType="centerInside" />
+        <ImageButton android:id="@+id/player_previous_video"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/exo_styled_controls_previous" android:contentDescription="@string/player_previous_video"
+            android:padding="10dp" android:scaleType="centerInside" android:visibility="gone" />
+        <ImageButton android:id="@id/exo_play_pause" style="@style/ExoStyledControls.Button.Center.PlayPause"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:padding="4dp" android:scaleType="centerInside" />
+        <ImageButton android:id="@+id/player_next_video"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/exo_styled_controls_next" android:contentDescription="@string/player_next_video"
+            android:padding="10dp" android:scaleType="centerInside" android:visibility="gone" />
+        <ImageButton android:id="@+id/player_rotate"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/player_rotate_24dp" android:contentDescription="@string/player_rotate_screen"
+            android:padding="12dp" android:scaleType="centerInside" />
+        <ImageButton android:id="@id/exo_fullscreen" style="@style/ExoStyledControls.Button.Bottom.FullScreen"
+            android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:padding="12dp" android:scaleType="centerInside" />
+    </LinearLayout>
+</merge>

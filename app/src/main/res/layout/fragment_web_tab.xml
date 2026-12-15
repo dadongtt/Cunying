@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".ui.main.home.browser.webTab.WebTabFragment">
+
+    <data>
+
+        <import type="android.view.View" />
+
+        <import type="com.myAllVideoBrowser.R" />
+
+        <variable
+            name="viewModel"
+            type="com.myAllVideoBrowser.ui.main.home.browser.webTab.WebTabViewModel" />
+
+        <variable
+            name="videoTabVModel"
+            type="com.myAllVideoBrowser.ui.main.home.browser.detectedVideos.VideoDetectionTabViewModel" />
+
+        <variable
+            name="browserMenuListener"
+            type="com.myAllVideoBrowser.ui.main.home.browser.BrowserListener" />
+
+        <variable
+            name="settingsViewModel"
+            type="com.myAllVideoBrowser.ui.main.settings.SettingsViewModel" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/customView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:id="@+id/containerBrowser"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <com.google.android.material.appbar.AppBarLayout
+                android:id="@+id/app_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/colorSurfaceContainer"
+                app:elevation="0dp">
+
+                <com.google.android.material.appbar.MaterialToolbar
+                    android:id="@+id/toolbar"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:contentInsetStart="0dp"
+                    app:layout_scrollFlags="scroll|enterAlways">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingVertical="8dp">
+
+
+
+                        <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                            android:id="@+id/et_search"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_marginHorizontal="8dp"
+                            android:background="@drawable/round_corner"
+                            android:drawableTint="?attr/colorOnSurfaceVariant"
+                            android:focusable="@{viewModel.isTabInputFocused}"
+                            android:focusableInTouchMode="@{viewModel.isTabInputFocused}"
+                            android:hint="@string/browser_search_hint"
+                            android:onClick="@{() -> viewModel.changeTabFocus(true)}"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="88dp"
+                            android:singleLine="true"
+                            android:text="@{viewModel.addressDisplay}"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textColorHint="?attr/colorOnSurfaceVariant"
+                            android:textSize="@dimen/text_small"
+                            app:items="@{viewModel.listTabSuggestions}"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@+id/iv_logs"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/iv_copy_url"
+                            style="@style/Widget.Material3.Button.IconButton"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:contentDescription="复制网址"
+                            android:onClick="@{() -> browserMenuListener.onCopyUrlClicked()}"
+                            app:icon="@drawable/content_copy_24px"
+                            app:iconTint="?attr/colorOnSurfaceVariant"
+                            app:layout_constraintEnd_toStartOf="@id/iv_close_refresh"
+                            app:layout_constraintTop_toTopOf="@id/et_search"
+                            app:layout_constraintBottom_toBottomOf="@id/et_search" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/iv_close_refresh"
+                            style="@style/Widget.Material3.Button.IconButton"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_marginEnd="4dp"
+                            android:contentDescription="@{viewModel.isShowProgress() ? @string/accessibility_stop : @string/accessibility_refresh}"
+                            android:onClick="@{() -> viewModel.isShowProgress() ? browserMenuListener.onBrowserStopClicked() : browserMenuListener.onBrowserReloadClicked()}"
+                            app:icon="@{viewModel.isShowProgress ? @drawable/close_24px : @drawable/ic_refresh_24dp}"
+                            app:iconTint="?attr/colorOnSurfaceVariant"
+                            app:layout_constraintBottom_toBottomOf="@+id/et_search"
+                            app:layout_constraintEnd_toStartOf="@id/browser_mute_indicator"
+                            app:layout_constraintTop_toTopOf="@+id/et_search" />
+
+                        <ImageView
+                            android:id="@+id/browser_mute_indicator"
+                            style="@style/Widget.Cunying.BrowserMuteIndicator"
+                            android:layout_marginEnd="8dp"
+                            app:layout_constraintBottom_toBottomOf="@id/et_search"
+                            app:layout_constraintEnd_toEndOf="@id/et_search"
+                            app:layout_constraintTop_toTopOf="@id/et_search" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/iv_logs"
+                            android:visibility="gone"
+                            style="@style/Widget.Material3.Button.IconButton"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_marginEnd="4dp"
+                            android:contentDescription="@string/logs"
+                            android:onClick="@{() -> browserMenuListener.onShowLogsClicked()}"
+                            app:icon="@drawable/history_menu_icon_24dp"
+                            app:iconTint="?attr/colorOnSurface"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toStartOf="@+id/browser_menu_button"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/browser_menu_button"
+                            android:visibility="gone"
+                            style="@style/Widget.Material3.Button.IconButton"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_marginEnd="4dp"
+                            android:contentDescription="@string/menu"
+                            android:onClick="@{() -> browserMenuListener.onBrowserMenuClicked()}"
+                            app:icon="@drawable/ic_more_24dp"
+                            app:iconTint="?attr/colorOnSurface"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </com.google.android.material.appbar.MaterialToolbar>
+
+                <ProgressBar
+                    android:id="@+id/progressBar"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/browser_progress_size"
+                    android:importantForAccessibility="no"
+                    android:progress="@{viewModel.progress}"
+                    android:progressTint="?attr/colorPrimary"
+                    android:visibility="invisible" />
+
+            </com.google.android.material.appbar.AppBarLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+                <FrameLayout
+                    android:id="@+id/webview_container"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.myAllVideoBrowser.ui.component.widget.PageScrollHandle
+                    android:id="@+id/page_scroll_handle"
+                    android:layout_width="32dp" android:layout_height="0dp"
+                    android:importantForAccessibility="no"
+                    app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <LinearLayout android:id="@+id/pull_refresh_panel"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp" android:gravity="center_vertical"
+                    android:orientation="horizontal" android:elevation="3dp"
+                    android:background="@drawable/round_corner" android:backgroundTint="?attr/colorPrimaryContainer"
+                    android:visibility="gone"
+                    app:layout_constraintTop_toTopOf="parent" app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent">
+
+                    <FrameLayout android:layout_width="32dp" android:layout_height="32dp"
+                        android:importantForAccessibility="noHideDescendants">
+                        <com.google.android.material.progressindicator.CircularProgressIndicator
+                            android:id="@+id/pull_refresh_progress"
+                            android:layout_width="match_parent" android:layout_height="match_parent"
+                            android:max="100" app:indicatorSize="28dp" app:indicatorInset="0dp"
+                            app:indicatorColor="?attr/colorOnPrimaryContainer"
+                            app:trackColor="?attr/colorOutlineVariant" app:trackThickness="3dp" />
+                        <com.google.android.material.progressindicator.CircularProgressIndicator
+                            android:id="@+id/pull_refresh_spinner"
+                            android:layout_width="match_parent" android:layout_height="match_parent"
+                            android:indeterminate="true" android:visibility="gone"
+                            app:indicatorSize="28dp" app:indicatorInset="0dp"
+                            app:indicatorColor="?attr/colorPrimary"
+                            app:trackColor="?attr/colorOutlineVariant" app:trackThickness="3dp" />
+                    </FrameLayout>
+
+                    <TextView android:id="@+id/pull_refresh_hint"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:textColor="?attr/colorOnPrimaryContainer" android:textSize="14sp"
+                        android:accessibilityLiveRegion="polite" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="4dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="1dp"
+                    android:importantForAccessibility="no"
+                    android:visibility="@{(videoTabVModel.hasCheckLoadingsM3u8() || videoTabVModel.hasCheckLoadingsRegular()) ? View.VISIBLE : View.GONE }"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ProgressBar
+                        style="@android:style/Widget.ProgressBar.Horizontal"
+                        android:layout_width="700dp"
+                        android:layout_height="match_parent"
+                        android:importantForAccessibility="no"
+                        android:indeterminate="true"
+                        android:indeterminateDrawable="@drawable/progress_load_data"
+                        android:rotation="90" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/fullscreen_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:visibility="gone" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/page_top_button"
+                style="@style/Widget.Cunying.WebFloatingButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="136dp"
+                android:contentDescription="返回网页顶部"
+                android:visibility="gone"
+                app:fabCustomSize="48dp"
+                app:srcCompat="@drawable/page_top_24px" />
+
+            <com.myAllVideoBrowser.ui.component.widget.MovableContainer
+                android:id="@+id/floating_container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="16dp"
+                android:outlineProvider="none"
+                android:visibility="@{(settingsViewModel.getVideoButtonState() || settingsViewModel.showQuickPageDownload) ? View.VISIBLE : View.GONE}">
+
+                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                    android:id="@+id/quick_page_download_button"
+                    style="@style/Widget.Cunying.WebFloatingButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:contentDescription="@{viewModel.quickDownloadButton == null ? @string/page_quick_download_loading : context.getString(viewModel.quickDownloadButton.status.description)}"
+                    android:visibility="@{settingsViewModel.showQuickPageDownload ? View.VISIBLE : View.GONE}"
+                    app:ensureMinTouchTargetSize="true"
+                    app:fabCustomSize="44dp"
+                    app:maxImageSize="22dp"
+                    app:layout_constraintBottom_toTopOf="@id/fab"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_goneMarginBottom="0dp"
+                    app:srcCompat="@{viewModel.quickDownloadButton.status.icon}" />
+
+                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                    android:id="@+id/fab"
+                    style="@style/Widget.Cunying.WebFloatingButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@{viewModel.pageDownloadButton == null ? @string/open_download_dialog_or_restart : context.getString(R.string.page_floating_download_list, context.getString(viewModel.pageDownloadButton.status.description))}"
+                    android:visibility="@{settingsViewModel.getVideoButtonState() ? View.VISIBLE : View.GONE}"
+                    app:backgroundTint="@color/web_floating_primary"
+                    app:fabCustomSize="52dp"
+                    app:maxImageSize="22dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/quick_page_download_button"
+                    app:srcCompat="@{viewModel.pageDownloadButton.status.icon}"
+                    app:tint="?attr/colorOnPrimaryContainer" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/quick_video_count_badge"
+                    style="@style/Widget.Cunying.WebVideoCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@{String.valueOf(viewModel.quickDownloadButton.videoCount)}"
+                    android:visibility="@{(settingsViewModel.showQuickPageDownload &amp;&amp; viewModel.quickDownloadButton.videoCount > 0) ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintEnd_toEndOf="@id/quick_page_download_button"
+                    app:layout_constraintTop_toTopOf="@id/quick_page_download_button" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/video_count_badge"
+                    style="@style/Widget.Cunying.WebVideoCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@{String.valueOf(viewModel.pageDownloadButton.videoCount)}"
+                    android:visibility="@{(settingsViewModel.getVideoButtonState() &amp;&amp; viewModel.pageDownloadButton.videoCount > 0) ? View.VISIBLE : View.GONE}"
+                    app:layout_constraintEnd_toEndOf="@id/fab"
+                    app:layout_constraintTop_toTopOf="@id/fab" />
+            </com.myAllVideoBrowser.ui.component.widget.MovableContainer>
+
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+    </LinearLayout>
+
+</layout>

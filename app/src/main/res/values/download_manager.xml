@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="download_manager_tab">下载</string>
+    <string name="download_manager_title">下载管理</string>
+    <string name="download_manager_settings">下载设置</string>
+    <string name="download_manager_empty">没有符合此分类的下载</string>
+    <string name="download_phone_storage">可用 %1$s/%2$s</string>
+    <string name="download_phone_storage_unavailable">存储空间暂不可用</string>
+</resources>

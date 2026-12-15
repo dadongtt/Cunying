@@ -1,0 +1,8 @@
+<resources>
+    <string name="browser_home_action">Browser home</string>
+    <string name="download_start_all">Start all</string>
+    <string name="download_edit">Edit</string>
+    <string name="download_delete_selected">Delete selected</string>
+    <string name="download_restart">Download again</string>
+    <string name="download_source_page">View original page</string>
+</resources>

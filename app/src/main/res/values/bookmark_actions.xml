@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bookmark_edit">编辑书签</string>
+    <string name="bookmark_name">名称</string>
+    <string name="bookmark_address">网址</string>
+    <string name="bookmark_invalid_address">请输入有效的 HTTP 或 HTTPS 网址</string>
+    <string name="bookmark_duplicate_address">此网址已经在收藏中</string>
+    <string name="bookmark_change_failed">书签已变化或保存失败，请重新打开后再试</string>
+    <string name="bookmark_delete_confirm">删除收藏“%1$s”？</string>
+    <string name="bookmark_saved">已收藏网址</string>
+    <string name="bookmark_save_failed">收藏失败，请重试</string>
+    <string name="bookmark_save_root">Bookmark</string>
+    <string name="bookmark_save_to">Bookmark to</string>
+    <string name="bookmark_save_home_and_root">Home and bookmarks</string>
+    <string name="bookmark_save_home">Bookmark to home</string>
+    <string name="bookmark_saved_home">Added to home</string>
+    <string name="bookmark_saved_home_and_root">Saved to home and bookmarks</string>
+    <string name="bookmark_already_in_folder">Already bookmarked in %1$s</string>
+    <string name="bookmark_home_and_existing_folder">Saved to home. The bookmark is in %1$s.</string>
+    <string name="bookmark_add_to_home">Add to home</string>
+    <string name="bookmark_remove_from_home">Remove from home</string>
+    <string name="bookmark_removed_from_home">Removed from home</string>
+    <string name="bookmarks_added_to_home">Added to home (%1$d)</string>
+    <string name="bookmarks_already_on_home">Already on home</string>
+    <string name="bookmark_selection_count">Selected (%1$d)</string>
+    <string name="bookmark_deselect_all">Deselect all</string>
+    <string name="bookmark_search">Search bookmarks</string>
+    <string name="bookmark_search_hint">Name, address, or folder</string>
+    <string name="bookmark_search_no_results">No matching bookmarks</string>
+    <string name="bookmark_move">Move to folder</string>
+    <string name="bookmark_move_here">Move here</string>
+    <string name="bookmark_root_folder">Bookmarks root</string>
+    <string name="bookmark_new_folder_here">New folder here</string>
+    <string name="bookmark_new_folder">New bookmark folder</string>
+    <string name="bookmark_folder_parent">Parent folder %1$s</string>
+    <string name="bookmark_folder_name">Folder name</string>
+    <string name="bookmark_folder_name_required">Enter a folder name</string>
+    <string name="bookmark_folder_name_exists">A folder with this name already exists here</string>
+    <string name="bookmark_move_no_changes">Selected bookmarks are already in this folder</string>
+    <string name="bookmarks_moved">Moved bookmarks (%1$d)</string>
+    <string name="bookmark_delete_selected_confirm">Delete %1$d selected bookmarks? Their home shortcuts will also be removed.</string>
+</resources>

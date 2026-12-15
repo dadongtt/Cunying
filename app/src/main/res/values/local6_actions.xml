@@ -1,0 +1,7 @@
+<resources>
+    <item name="website_security_toggle" type="id" />
+    <string name="website_security_heading">Website security</string>
+    <string name="website_security_toggle">Check for dangerous websites</string>
+    <string name="website_security_description">Warn about known phishing and malware sites. Turning this off removes these warnings. Ad blocking is controlled separately.</string>
+    <string name="website_security_reload">Saved. Reload the webpage to apply.</string>
+</resources>

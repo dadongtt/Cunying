@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- A general-purpose browser must accept explicitly requested HTTP sites,
+         including local devices. HTTPS keeps the platform's normal trust checks. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

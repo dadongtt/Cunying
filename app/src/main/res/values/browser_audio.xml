@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browser_audio_mute">Mute browser</string>
+    <string name="browser_audio_unmute">Unmute browser</string>
+    <string name="browser_internal_player_mute">Mute built-in player</string>
+    <string name="browser_internal_player_unmute">Unmute built-in player</string>
+    <string name="player_muted_by_browser">Muted by the browser</string>
+</resources>

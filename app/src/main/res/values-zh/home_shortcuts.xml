@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_shortcut_edit">编辑快捷收藏</string>
+    <string name="home_shortcut_done">完成</string>
+    <string name="home_shortcut_save_failed">快捷收藏保存失败。如果列表已变化，请取消后重新编辑。</string>
+</resources>

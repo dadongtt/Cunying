@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_shortcut_edit">Edit shortcut</string>
+    <string name="home_shortcut_done">Done</string>
+    <string name="home_shortcut_save_failed">Could not save shortcuts. Cancel and reopen editing if the list has changed.</string>
+</resources>

@@ -1,0 +1,55 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:id="@+id/saved_menu_file">
+        <item
+            android:id="@+id/item_open_with"
+            android:icon="@drawable/play_circle_24px"
+            android:title="@string/video_menu_open_with" />
+        <item
+            android:id="@+id/item_open_in_folder"
+            android:icon="@drawable/folder_open_24px"
+            android:title="@string/video_menu_open_in_folder" />
+        <item
+            android:id="@+id/item_video_details"
+            android:icon="@drawable/file_info_24px"
+            android:title="详情" />
+    </group>
+
+    <group android:id="@+id/saved_menu_manage">
+        <item
+            android:id="@+id/item_rename"
+            android:icon="@drawable/edit_24px"
+            android:title="@string/video_menu_rename" />
+        <item
+            android:id="@+id/item_share"
+            android:icon="@drawable/share_24px"
+            android:title="@string/video_menu_share" />
+        <item
+            android:id="@+id/item_move_to_downloads"
+            android:icon="@drawable/folder_move_24px"
+            android:title="@string/video_move_downloads" />
+    </group>
+
+    <group android:id="@+id/saved_menu_source">
+        <item
+            android:id="@+id/item_video_source_page"
+            android:icon="@drawable/public_24px"
+            android:title="查看原网址" />
+        <item
+            android:id="@+id/item_video_copy_link"
+            android:icon="@drawable/content_copy_24px"
+            android:title="复制下载链接" />
+    </group>
+
+    <group android:id="@+id/saved_menu_replace_or_delete">
+        <item
+            android:id="@+id/item_video_redownload"
+            android:icon="@drawable/downloading_24px"
+            android:title="重新下载" />
+        <item
+            android:id="@+id/item_delete"
+            android:icon="@drawable/delete_forever_24px"
+            android:title="@string/video_menu_delete" />
+    </group>
+
+</menu>

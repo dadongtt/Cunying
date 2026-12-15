@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bookmark_save_root">收藏</string>
+    <string name="bookmark_save_to">收藏至</string>
+    <string name="bookmark_save_home_and_root">主页和收藏夹</string>
+    <string name="bookmark_save_home">收藏至主页</string>
+    <string name="bookmark_saved_home">已收藏至主页</string>
+    <string name="bookmark_saved_home_and_root">已收藏至主页和收藏夹</string>
+    <string name="bookmark_already_in_folder">已收藏，位置为「%1$s」</string>
+    <string name="bookmark_home_and_existing_folder">已收藏至主页，收藏夹位置为「%1$s」</string>
+    <string name="bookmark_add_to_home">添加到主页</string>
+    <string name="bookmark_remove_from_home">从主页移除</string>
+    <string name="bookmark_removed_from_home">已从主页移除</string>
+    <string name="bookmarks_added_to_home">已将 %1$d 个书签添加到主页</string>
+    <string name="bookmarks_already_on_home">选中的书签已在主页上</string>
+    <string name="bookmark_selection_count">已选 %1$d 项</string>
+    <string name="bookmark_deselect_all">取消全选</string>
+    <string name="bookmark_search">搜索书签</string>
+    <string name="bookmark_search_hint">输入名称、网址或文件夹名</string>
+    <string name="bookmark_search_no_results">没有找到匹配的书签</string>
+    <string name="bookmark_move">移动到文件夹</string>
+    <string name="bookmark_move_here">移到这里</string>
+    <string name="bookmark_root_folder">书签根目录</string>
+    <string name="bookmark_new_folder_here">在此新建</string>
+    <string name="bookmark_new_folder">新建书签文件夹</string>
+    <string name="bookmark_folder_parent">在「%1$s」下新建</string>
+    <string name="bookmark_folder_name">文件夹名称</string>
+    <string name="bookmark_folder_name_required">请输入文件夹名称</string>
+    <string name="bookmark_folder_name_exists">这个位置已有同名文件夹</string>
+    <string name="bookmark_move_no_changes">选中的书签已在这个文件夹中</string>
+    <string name="bookmarks_moved">已移动 %1$d 个书签</string>
+    <string name="bookmark_delete_selected_confirm">删除选中的 %1$d 个书签？它们的主页快捷方式也会移除。</string>
+</resources>

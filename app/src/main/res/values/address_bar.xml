@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="address_bar_display">Address bar display</string>
+    <string-array name="address_bar_modes">
+        <item>Hide when scrolling</item>
+        <item>Always show</item>
+        <item>Always hide</item>
+    </string-array>
+</resources>

@@ -1,0 +1,20 @@
+[package]
+name = "adblock_rust_jni"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "adblock_rust_jni"
+crate-type = ["cdylib"] # for .so generation
+
+[dependencies]
+adblock = { version = "0.13.5", default-features = false, features = ["embedded-domain-resolver", "full-regex-handling"] }
+jni = "0.22.4"    # JNI bindings for Rust
+
+[profile.release]
+strip = "symbols"     # Use Rust's built-in stripper for consistency
+opt-level = "z"       # Or "3", but keep it consistent
+lto = true            # Link Time Optimization helps consistency
+codegen-units = 1     # Ensures deterministic code generation
+debug = false
+panic = "unwind"

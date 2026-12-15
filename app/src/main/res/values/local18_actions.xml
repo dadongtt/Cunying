@@ -1,0 +1,6 @@
+<resources>
+    <string name="exit_browser">退出浏览器</string>
+    <string name="confirm_browser_exit">退出前确认</string>
+    <string name="exit_browser_message">是否退出浏览器？已加入的下载任务会继续在后台运行。</string>
+    <string name="exit_browser_confirm">退出</string>
+</resources>

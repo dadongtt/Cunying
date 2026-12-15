@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browser_audio_mute">浏览器静音</string>
+    <string name="browser_audio_unmute">取消静音</string>
+    <string name="browser_internal_player_mute">内置播放器静音</string>
+    <string name="browser_internal_player_unmute">取消播放器静音</string>
+    <string name="player_muted_by_browser">浏览器总静音已开启</string>
+</resources>

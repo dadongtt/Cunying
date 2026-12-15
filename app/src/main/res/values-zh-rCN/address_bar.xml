@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="address_bar_display">地址栏显示</string>
+    <string-array name="address_bar_modes">
+        <item>随滚动隐藏</item>
+        <item>始终显示</item>
+        <item>始终隐藏</item>
+    </string-array>
+</resources>

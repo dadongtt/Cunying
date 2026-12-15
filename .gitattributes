@@ -1,0 +1,7 @@
+* text=auto
+gradlew text eol=lf
+*.bat text eol=crlf
+
+# Keep third-party sources and test fixtures as checked in.
+rust_adblock/vendor/** -text
+app/src/main/go/builder/vendor/** -text
